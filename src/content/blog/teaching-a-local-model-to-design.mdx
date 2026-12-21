@@ -2,7 +2,7 @@
 title: "Teaching a local 30B model to design SaaS screens"
 date: "2026-12-20"
 tags: ["AI", "UI Design", "Local Models", "OpenCode", "Claude Code"]
-excerpt: "Muse Glimmer 1.5 30B runs on my own machine and writes decent code, but its screens looked like templates. I had Claude Code run 120 builds through OpenCode to find out what actually helps: ten public design skills, reference screenshots, and rounds of self-critique. Repetition helped most. Then I pointed out the things that still bothered me, and it took four rounds of measuring before the checkboxes lined up. Then I checked the colours: nothing passed my accessibility checks, not even Claude Opus."
+excerpt: "Muse Glimmer 1.5 30B runs on my own machine and writes decent code, but its screens looked like templates. I had Claude Code run over 120 builds through OpenCode to find out what actually helps: ten public design skills, reference screenshots, and rounds of self-critique. Repetition helped most. Then I pointed out the things that still bothered me, and it took four rounds of measuring before the checkboxes lined up. Then I checked the colours: nothing passed my accessibility checks, not even Claude Opus."
 ---
 
 import Shots from "../../components/glimmer/Shots.tsx";
@@ -122,7 +122,9 @@ Here's one screen from each, so you can see how different they are:
 
 Every skill produced at least one decent screen and at least one broken one. What none of them did was stop Glimmer breaking its own layout.
 
-Before running them, Claude read through each skill's scripts. Hallmark ships an installer that can edit Claude Code's settings and an image generator that calls a paid API, so those were taken out of the test copy. Two other skills were skipped, one because it checks online for updates, the other because it's mostly about animation.
+These scores say how each skill worked with a small local model, on two apps, twice each. They're not a verdict on the skills themselves, which were mostly written for much bigger models.
+
+Before running them, Claude read through each skill's scripts. Hallmark includes an installer that changes Claude Code's settings and an image generator that uses a paid API. Neither was needed here, so both were left out of the test copy. Two other skills were skipped, one because it checks online for updates, the other because it's mostly about animation.
 
 ## What actually helped: looking at its own work
 
@@ -279,7 +281,7 @@ Then Claude ran the same checks on everything else. Nothing passed, including th
 | Glimmer, before my notes | 140, 101 | 0 | 3, 4 |
 | Glimmer, after my notes | 110, 97, 99, 55 | 0 | 30, 34, 7, 18 |
 
-Each figure is one screen, in light mode. The WCAG column is axe-core's own contrast test, totalled across both screens. Only Opus and Glimmer passed it, and only Opus came close on the controls. Light grey text is everywhere. It's what makes a screen look "clean" in a screenshot.
+Each figure is one screen, in light mode. The WCAG column is axe-core's own contrast test, totalled across both screens. Only Opus and Glimmer passed it, and only those two came close on the controls. Light grey text is everywhere. It's what makes a screen look "clean" in a screenshot.
 
 ### Four new screens, accessible from the start
 
