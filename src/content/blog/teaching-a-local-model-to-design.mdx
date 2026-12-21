@@ -5,6 +5,8 @@ tags: ["AI", "UI Design", "Local Models", "OpenCode", "Claude Code"]
 excerpt: "Muse Glimmer 1.5 30B runs on my own machine and writes decent code, but its screens looked like templates. I had Claude Code run 120 builds through OpenCode to find out what actually helps: ten public design skills, reference screenshots, and rounds of self-critique. Repetition helped most. Then I pointed out the things that still bothered me, and it took four rounds of measuring before the checkboxes lined up. Then I checked the colours: nothing passed my accessibility checks, not even Claude Opus."
 ---
 
+import Shots from "../../components/glimmer/Shots.tsx";
+
 I run Muse Glimmer 1.5 30B locally, through my own model manager and [OpenCode](https://opencode.ai). It's good at writing code. It's not good at design. Ask it for "the main screen of a hiring tool" and you get something that works, but looks like a template: rows of identical stat cards, emoji icons, gradients, and text that wraps or gets cut off.
 
 I wanted to know whether that's fixable without changing the model. Not by telling it how to build each screen, but with the kind of help you can hand any model: a skill file, a prompt, some reference screenshots, a technique.
@@ -20,13 +22,12 @@ Every build started from a one-line brief for a made-up product, plus the same s
 - **Beacon**, an uptime and incident monitor
 - **Shortlist**, a hiring tool
 
-Here's Glimmer with just the brief, for the uptime monitor and the hiring tool:
+Here's Glimmer with just the brief. They work, and you can click around, but both are crowded: everything gets a card, a badge or a colour.
 
-![Beacon with just the brief: a dark dashboard packed with cards, badges and a chart](../../assets/glimmer-ui/uptime-00-baseline-1.jpg)
-
-![Shortlist with just the brief: a kanban board with crowded cards](../../assets/glimmer-ui/hiring-00-baseline-2.jpg)
-
-They work, and you can click around. The uptime monitor even looks the part at first glance. But both are crowded: everything gets a card, a badge or a colour, and the judges scored them 4.75 and 3.
+<Shots client:visible cols={2} items={[
+  {file: "uptime-00-baseline-1.jpg", title: "Beacon, brief only", score: 4.75, note: "Packed with cards, badges and a chart"},
+  {file: "hiring-00-baseline-2.jpg", title: "Shortlist, brief only", score: 3, note: "A kanban board with crowded cards"}
+]} />
 
 ## How the builds were scored
 
@@ -46,29 +47,16 @@ To know what "good" looks like, I gave the same briefs to four bigger models, wi
 | Gemini Neon | 7.6 | 8.6 |
 | Glimmer, brief only | 4.1 | 10 |
 
-That's the gap: about four points. Here's what that looks like.
+That's the gap: about four points. Here's what it looks like. DeepSeek's hiring tool was the best screen of the whole experiment, with photo avatars and a clear next step on every card, though it took 27 minutes and 213,000 tokens. Opus did nearly as well in a fifth of the time, and Sonnet in under three minutes.
 
-DeepSeek's hiring tool was the best screen in the whole experiment, at 9. Photo avatars, a clear next step on every card, and a brand that looks like it belongs to a real company. Its one weakness was being slightly busy. It also took 27 minutes and 213,000 tokens to write it.
-
-![DeepSeek V4.1 Flash, brief only: a hiring board with tinted columns, photo avatars and next steps on each card. Scored 9](../../assets/glimmer-ui/hiring-23-deepseek-plain-1.jpg)
-
-DeepSeek's uptime monitor scored 8, with a big incident banner across the top:
-
-![DeepSeek V4.1 Flash, brief only: an uptime monitor with a large incident hero. Scored 8](../../assets/glimmer-ui/uptime-23-deepseek-plain-1.jpg)
-
-Opus did nearly as well in a fifth of the time. Its uptime monitor lines up every service on one timeline, so you can see where a failure started and how it spread. The judges called that "original" and gave it 8.5:
-
-![Claude Opus 5.5, brief only: an uptime monitor with a shared service timeline. Scored 8.5](../../assets/glimmer-ui/uptime-21-claude-opus-plain-1.jpg)
-
-![Claude Opus 5.5, brief only: a hiring board with highlighted next actions. Scored 8.25](../../assets/glimmer-ui/hiring-21-claude-opus-plain-1.jpg)
-
-Sonnet was the fastest by a long way, at under three minutes a screen, and its uptime monitor matched Opus at 8.5:
-
-![Claude Sonnet 5.5, brief only: a dense, disciplined incident triage screen. Scored 8.5](../../assets/glimmer-ui/uptime-20-claude-sonnet-plain-1.jpg)
-
-Gemini Neon was solid but let text get cut off on nearly every card:
-
-![Gemini Neon, brief only: a hiring board with colour-coded status strips and truncated text. Scored 7.5](../../assets/glimmer-ui/hiring-22-gemini-neon-plain-1.jpg)
+<Shots client:visible cols={3} items={[
+  {file: "hiring-23-deepseek-plain-1.jpg", title: "DeepSeek, hiring tool", score: 9, note: "Looks like a real company\u2019s product"},
+  {file: "uptime-23-deepseek-plain-1.jpg", title: "DeepSeek, uptime monitor", score: 8, note: "Big incident banner across the top"},
+  {file: "uptime-21-claude-opus-plain-1.jpg", title: "Opus, uptime monitor", score: 8.5, note: "Every service on one shared timeline"},
+  {file: "hiring-21-claude-opus-plain-1.jpg", title: "Opus, hiring tool", score: 8.25, note: "Highlighted next actions"},
+  {file: "uptime-20-claude-sonnet-plain-1.jpg", title: "Sonnet, uptime monitor", score: 8.5, note: "Dense, disciplined triage"},
+  {file: "hiring-22-gemini-neon-plain-1.jpg", title: "Gemini Neon, hiring tool", score: 7.5, note: "Text cut off on nearly every card"}
+]} />
 
 None of these had any help. That's the bar.
 
@@ -78,41 +66,21 @@ The first round tried 13 setups on the inbox and the billing dashboard. A plain 
 
 saas-ui won that round, 7.5 against 4.25 for the plain brief. The difference with the other skills is that it's full of rules you can check: four text sizes for the whole app, weights 400, 500 and 600 only, control heights of 28 or 32px, one filled button per view, numbers right-aligned with tabular figures. And a ban list you can search the code for: `linear-gradient`, `backdrop-filter`, emoji icons, a coloured stripe down the side of a card, a row of four identical stat cards when a table would do.
 
-Here's the brief on its own for both apps. The inbox is deep and believable but crowded, with a button running into the customer card. The billing chart's bars cover their own axis labels, next to a big empty area.
+Adjectives did almost nothing: "make it premium" averaged 4.9. Planning first made it worse, at 3.6, because a fresh session built the plan with numbers spilling through card borders. A component kit gave the worst screen of the round. Here's the billing dashboard and the inbox across the round:
 
-![Relay, brief only: a crowded support inbox. Scored 5.25](../../assets/glimmer-ui/inbox-00-baseline.jpg)
+<Shots client:visible cols={3} items={[
+  {file: "inbox-00-baseline.jpg", title: "Inbox, brief only", score: 5.25, note: "Deep but crowded; a button hits the customer card"},
+  {file: "billing-00-baseline.jpg", title: "Billing, brief only", score: 3.25, note: "Bars cover their own axis labels"},
+  {file: "billing-01-adjectives.jpg", title: "\u201cMake it premium\u201d", score: 5.75, note: "Nicer, but the chart fill misses its line"},
+  {file: "billing-06-plan-first.jpg", title: "Plan first", score: 3, note: "Figures spill through card borders"},
+  {file: "billing-08-kit.jpg", title: "Component kit", score: 2.5, note: "A button covers the alert text"},
+  {file: "inbox-09-references.jpg", title: "References only", score: 7.25, note: "A calm four-pane inbox"},
+  {file: "inbox-02-frontend-design.jpg", title: "frontend-design", score: 6, note: "Real character, untidy wrapping"},
+  {file: "billing-05-saas-skill.jpg", title: "saas-ui", score: 8.5, note: "Everything on one calm screen"},
+  {file: "inbox-10-skill-refs.jpg", title: "saas-ui + references", score: 2.25, note: "Tags on top of names in nearly every row"}
+]} />
 
-![Tally, brief only: bars covering axis labels beside an empty area. Scored 3.25](../../assets/glimmer-ui/billing-00-baseline.jpg)
-
-Adjectives did almost nothing. "Make it premium" averaged 4.9. It made the billing dashboard look a bit nicer, but the chart's fill didn't follow its own line:
-
-![Tally with "make it premium": nicer, but the chart fill does not follow the line. Scored 5.75](../../assets/glimmer-ui/billing-01-adjectives.jpg)
-
-Planning first made it worse, at 3.6. Glimmer wrote a thoughtful design plan, then a fresh session built something where the numbers spilled through card borders:
-
-![Tally with plan first: figures spilling through card borders and colliding columns. Scored 3](../../assets/glimmer-ui/billing-06-plan-first.jpg)
-
-A component kit, a set of ready-made CSS classes to use, was the worst single screen of the round. A button sat on top of the alert text and the avatars overlapped:
-
-![Tally with a component kit: a button covering the alert, overlapping avatars. Scored 2.5](../../assets/glimmer-ui/billing-08-kit.jpg)
-
-Reference screenshots on their own did well on the inbox, with a calm four-pane layout:
-
-![Relay with reference screenshots only: a calm four-pane inbox. Scored 7.25](../../assets/glimmer-ui/inbox-09-references.jpg)
-
-And Anthropic's frontend-design skill gave it real character, with distinctive type and a green palette, but headers and buttons wrapped untidily:
-
-![Relay with the frontend-design skill: distinctive type, untidy wrapping. Scored 6](../../assets/glimmer-ui/inbox-02-frontend-design.jpg)
-
-saas-ui's best was the billing dashboard, at 8.5. Figures, the failed payment queue and the payment detail all fit on one calm screen:
-
-![Tally with the saas-ui skill: a calm, cohesive billing screen. Scored 8.5](../../assets/glimmer-ui/billing-05-saas-skill.jpg)
-
-But this round was where I first saw how inconsistent Glimmer is. The same skill plus references scored 8.5 on billing and 2.25 on the inbox, where tags sat on top of the customer's name in nearly every row:
-
-![Relay with saas-ui and references: tags overlapping customer names. Scored 2.25](../../assets/glimmer-ui/inbox-10-skill-refs.jpg)
-
-One build of each wasn't going to be enough.
+That last one is where I first saw how inconsistent Glimmer is: the same setup scored 8.5 on billing and 2.25 on the inbox. One build of each wasn't going to be enough.
 
 ## Round two: ten public skills
 
@@ -135,51 +103,22 @@ When I looked at that first table I didn't believe two skills was enough to say 
 
 None of them fixed it. The best skill on its own was about a point better than nothing, and the worst was slightly worse. They were also inconsistent: saas-ui scored 7.75 on one uptime monitor and 3 on a hiring tool.
 
-Here's one screen from each, so you can see how different they are. The reference screenshots alone, with no skill, gave the most consistent results:
+Here's one screen from each, so you can see how different they are:
 
-![References only: an orderly uptime overview. Scored 6.75](../../assets/glimmer-ui/uptime-09-references-2.jpg)
-
-oxfords, the best skill, made a clean board, though a heavy teal banner dominated it:
-
-![oxfords: a clean hiring board with a heavy teal banner. Scored 6.75](../../assets/glimmer-ui/hiring-33-oxfords-2.jpg)
-
-saas-ui was all over the place. One uptime monitor scored 7, and a hiring board from the same skill scored 2.5, with the right quarter of the screen empty and the Offer column cut off:
-
-![saas-ui: a focused incident queue. Scored 7](../../assets/glimmer-ui/uptime-05-saas-skill-2.jpg)
-
-![saas-ui: a hiring board with the right quarter blank. Scored 2.5](../../assets/glimmer-ui/hiring-05-saas-skill-2.jpg)
-
-hallmark gave it a cohesive cream and mint look, but an oversized header pushed everything down:
-
-![hallmark: cream and mint, with an oversized header. Scored 5](../../assets/glimmer-ui/hiring-31-hallmark-1.jpg)
-
-ui-ux-pro-max made a clean table, but the rows were so tall only four candidates fitted on screen:
-
-![ui-ux-pro-max: a clean table showing only four candidates. Scored 6](../../assets/glimmer-ui/hiring-30-ui-ux-pro-max-1.jpg)
-
-impeccable had the most original idea of the round, drawing the services as a transit map. The labels collided with the lines, though, and the bottom was cut off:
-
-![impeccable: services drawn as a transit map, labels colliding. Scored 4.5](../../assets/glimmer-ui/uptime-03-impeccable-2.jpg)
-
-frontend-design kept its strong identity, green and amber this time, with busy colour coding:
-
-![frontend-design: a green and amber hiring board. Scored 6](../../assets/glimmer-ui/hiring-02-frontend-design-2.jpg)
-
-The Linear-style DESIGN.md made a restrained dark theme, then printed raw `true` values on the cards and cut off the last column:
-
-![DESIGN.md Linear style: dark cards with raw true values. Scored 4](../../assets/glimmer-ui/hiring-35-design-md-linear-1.jpg)
-
-interface-design went for editorial serif type, with every avatar's initials misplaced:
-
-![interface-design: editorial type, misplaced avatar initials. Scored 4.5](../../assets/glimmer-ui/hiring-32-interface-design-2.jpg)
-
-flawless-ui-ux made the worst screen of the round, with giant pipeline bars spilling over the banner:
-
-![flawless-ui-ux: giant pipeline bars spilling over the banner. Scored 2](../../assets/glimmer-ui/hiring-34-flawless-1.jpg)
-
-And taste-skill tried an ambitious three-pane layout, then cut the latency chart off halfway:
-
-![taste-skill: a three-pane layout with the chart cut off. Scored 3.5](../../assets/glimmer-ui/uptime-04-taste-2.jpg)
+<Shots client:visible cols={3} items={[
+  {file: "uptime-09-references-2.jpg", title: "References only", score: 6.75, note: "The most consistent of all"},
+  {file: "hiring-33-oxfords-2.jpg", title: "oxfords", score: 6.75, note: "Clean, with a heavy teal banner"},
+  {file: "uptime-05-saas-skill-2.jpg", title: "saas-ui", score: 7, note: "A focused incident queue"},
+  {file: "hiring-05-saas-skill-2.jpg", title: "saas-ui again", score: 2.5, note: "Right quarter blank, Offer column cut off"},
+  {file: "hiring-31-hallmark-1.jpg", title: "hallmark", score: 5, note: "Cream and mint, oversized header"},
+  {file: "hiring-30-ui-ux-pro-max-1.jpg", title: "ui-ux-pro-max", score: 6, note: "Rows so tall only four candidates fit"},
+  {file: "uptime-03-impeccable-2.jpg", title: "impeccable", score: 4.5, note: "Services as a transit map, labels colliding"},
+  {file: "hiring-02-frontend-design-2.jpg", title: "frontend-design", score: 6, note: "Strong identity, busy colour coding"},
+  {file: "hiring-35-design-md-linear-1.jpg", title: "DESIGN.md, Linear style", score: 4, note: "Raw \u201ctrue\u201d values printed on cards"},
+  {file: "hiring-32-interface-design-2.jpg", title: "interface-design", score: 4.5, note: "Editorial serif, misplaced initials"},
+  {file: "hiring-34-flawless-1.jpg", title: "flawless-ui-ux", score: 2, note: "Giant pipeline bars spill over the banner"},
+  {file: "uptime-04-taste-2.jpg", title: "taste-skill", score: 3.5, note: "Latency chart cut off halfway"}
+]} />
 
 Every skill produced at least one decent screen and at least one broken one. What none of them did was stop Glimmer breaking its own layout.
 
@@ -208,41 +147,32 @@ The process mattered more than the skill. With no skill at all, references and t
 
 It's close to Gemini Neon now, and still behind Opus and DeepSeek. It's also slow: about 27 minutes a screen, 109 model calls, 86,000 tokens written and 4 million read. That's fine for a model running on my own hardware, where the tokens don't cost anything.
 
-Two critique rounds already fixed the broken layouts. Here are the other skills with the same process. oxfords:
+Two critique rounds already fixed most of the broken layouts, whichever skill it used:
 
-![oxfords with references and 2 critique rounds: a teal responding-now card. Scored 6](../../assets/glimmer-ui/uptime-40-oxfords-full-2.jpg)
-
-ui-ux-pro-max, now with a sensible row height:
-
-![ui-ux-pro-max with references and 2 critique rounds: an airy table. Scored 6.25](../../assets/glimmer-ui/hiring-42-uupm-full-1.jpg)
-
-No skill at all, just references and critique. This one scored 7, better than most skills managed:
-
-![No skill, references and 2 critique rounds: a polished, balanced board. Scored 7](../../assets/glimmer-ui/hiring-43-noskill-full-1.jpg)
-
-hallmark kept its look and lost most of the breakage:
-
-![hallmark with references and 2 critique rounds: restrained dark styling. Scored 6.25](../../assets/glimmer-ui/uptime-41-hallmark-full-2.jpg)
-
-saas-ui with two rounds made the first table-and-detail layout I'd have happily used:
-
-![saas-ui with references and 2 critique rounds: a calm table and detail panel. Scored 7.5](../../assets/glimmer-ui/hiring-11-skill-refs-critique-1.jpg)
-
-Four rounds made its uptime monitors consistent too:
-
-![saas-ui with references and 4 critique rounds: an incident-first uptime monitor. Scored 7](../../assets/glimmer-ui/uptime-44-saas-full-4crit-2.jpg)
+<Shots client:visible cols={3} items={[
+  {file: "uptime-40-oxfords-full-2.jpg", title: "oxfords + 2 rounds", score: 6, note: "A teal \u201cresponding now\u201d card"},
+  {file: "hiring-42-uupm-full-1.jpg", title: "ui-ux-pro-max + 2 rounds", score: 6.25, note: "Now with a sensible row height"},
+  {file: "hiring-43-noskill-full-1.jpg", title: "No skill + 2 rounds", score: 7, note: "Better than most skills managed"},
+  {file: "uptime-41-hallmark-full-2.jpg", title: "hallmark + 2 rounds", score: 6.25, note: "Kept its look, lost most of the breakage"},
+  {file: "hiring-11-skill-refs-critique-1.jpg", title: "saas-ui + 2 rounds", score: 7.5, note: "A table-and-detail layout I\u2019d use"},
+  {file: "uptime-44-saas-full-4crit-2.jpg", title: "saas-ui + 4 rounds", score: 7, note: "Incident-first and consistent"}
+]} />
 
 This is the build that surprised me most:
 
-![Shortlist from the four-round setup: a clean table of candidates with a detail panel on the right](../../assets/glimmer-ui/hiring-44-saas-full-4crit-2.jpg)
+<Shots client:visible cols={1} items={[
+  {file: "hiring-44-saas-full-4crit-2.jpg", title: "Shortlist, saas-ui + references + 4 rounds", score: 7.25, note: "5 after two rounds, partly because the Offer tab was cut off"}
+]} />
 
-That's Glimmer, running locally, with nobody touching the page. After two critique rounds it scored 5, partly because the Offer tab was cut off. After four it scored 7.25.
+That's Glimmer, running locally, with nobody touching the page.
 
 ## Then I looked closer
 
 I liked that page a lot. But when I opened it in my browser, a few things bothered me straight away.
 
-![Before: the row checkboxes sit 4px left of the select-all checkbox and out of line with the search box](../../assets/glimmer-ui/align-before.png)
+<Shots client:visible cols={2} crops items={[
+  {file: "align-before.png", title: "The checkboxes, close up", note: "Row checkboxes sit left of the select-all box, out of line with the search box"}
+]} />
 
 **The checkboxes didn't line up.** The row checkboxes sat to the left of the select-all box above them, and neither lined up with the search box or the tabs. When Claude measured it, the header cells had 10px of padding, the body cells 8px and the checkbox cells 6px, so every column was slightly off, not just the checkboxes. They also sat about 2px too high in each row.
 
@@ -275,17 +205,22 @@ And my window was about 1,200px wide, not the 1,440 everything had been designed
 | 3 | Visible edges, a 1,200px screenshot, cut-off items, off-centre labels, broken shadows | 19.4 |
 | 4 | Buttons squashed below their normal height | 4.9 |
 
-![After: title, search box, tabs and every checkbox start on one line](../../assets/glimmer-ui/align-after.png)
+<Shots client:visible cols={2} crops items={[
+  {file: "align-before.png", title: "Before", note: "Checkboxes 4px left of the select-all box"},
+  {file: "align-after.png", title: "After", note: "Title, search, tabs and checkboxes on one line"}
+]} />
 
-![Before: sidebar items touching each other](../../assets/glimmer-ui/nav-before.png)
-
-![After: a 2px gap between sidebar items](../../assets/glimmer-ui/nav-after.png)
+<Shots client:visible cols={2} crops items={[
+  {file: "nav-before.png", title: "Before", note: "Sidebar items touching"},
+  {file: "nav-after.png", title: "After", note: "A 2px gap between items"}
+]} />
 
 Here's the finished page in both themes:
 
-![The finished Shortlist page in light mode](../../assets/glimmer-ui/final-desktop.jpg)
-
-![The finished Shortlist page in dark mode](../../assets/glimmer-ui/final-dark.jpg)
+<Shots client:visible cols={2} items={[
+  {file: "final-desktop.jpg", title: "Light"},
+  {file: "final-dark.jpg", title: "Dark"}
+]} />
 
 The theme follows the system setting, and an Appearance menu in the sidebar overrides it. Claude tested all three options from both system settings, and the choice survives a reload. Every colour is a token with a light and a dark value:
 
@@ -299,11 +234,12 @@ One thing that caught it out: `light-dark()` only takes colours. Glimmer used it
 
 ## Do the new rules work from scratch?
 
-Fixing one page by pointing at things is one thing. So Glimmer built four new screens with the final skill, script and four critique rounds. All four came out with no near-misses at 1,440 or 1,200px, nothing cut off or squashed, working light and dark themes, and no low contrast in either.
+Fixing one page by pointing at things is one thing. So Glimmer built four new screens with the final skill, script and four critique rounds. All four came out with no near-misses at 1,440 or 1,200px, nothing cut off or squashed, and working light and dark themes. The contrast check at that point only looked for text under 4.5:1, which turned out to matter.
 
-![A new hiring tool built with the final rules](../../assets/glimmer-ui/v4-hiring-1.jpg)
-
-![A new uptime monitor built with the final rules, in dark mode](../../assets/glimmer-ui/v4-uptime-2-dark.jpg)
+<Shots client:visible cols={2} items={[
+  {file: "v4-hiring-1.jpg", title: "Hiring tool, light", score: 6.75},
+  {file: "v4-uptime-2-dark.jpg", title: "Uptime monitor, dark", score: 6}
+]} />
 
 Then they went through blind judging again, alongside the earlier best setup and the two best big models:
 
@@ -349,15 +285,14 @@ Each figure is one screen, in light mode. The WCAG column is axe-core's own cont
 
 I didn't want Glimmer patching old pages. If the rules work, they should work from a blank page. So it built four new screens from scratch with the accessibility rules, the references and four critique rounds.
 
-All four finished with zero failures on every check, in light and dark, at 1,440 and 1,200px. They took between 30 and 59 minutes each.
+All four finished with zero failures on every check, in light and dark, at 1,440 and 1,200px. They took between 30 and 59 minutes each. The text is noticeably darker, the checkboxes and inputs have edges you can actually see, and the selected row is pale with a bar down its left side instead of a coloured fill.
 
-![An accessible hiring tool: dark grey secondary text, visible checkbox borders and a pale highlighted row with an accent bar](../../assets/glimmer-ui/v5-hiring-1.jpg)
-
-![An accessible uptime monitor with a step chart, a services table and a detail panel](../../assets/glimmer-ui/v5-uptime-1.jpg)
-
-![An accessible uptime monitor in dark mode](../../assets/glimmer-ui/v5-uptime-2-dark.jpg)
-
-The text is noticeably darker, the checkboxes and inputs have edges you can actually see, and the selected row is pale with a bar down its left side instead of a coloured fill.
+<Shots client:visible cols={2} items={[
+  {file: "v5-hiring-1.jpg", title: "Hiring tool, build 1", score: 5, note: "Pale selected row with an accent bar, dark grey secondary text"},
+  {file: "v5-hiring-2.jpg", title: "Hiring tool, build 2", score: 4.9, note: "The stage stepper on the right wraps onto two rows"},
+  {file: "v5-uptime-1.jpg", title: "Uptime monitor, build 1", score: 6.5, note: "Clean, but the judges found it a little empty"},
+  {file: "v5-uptime-2-dark.jpg", title: "Uptime monitor, build 2, dark", score: 5.6, note: "\u201cNew monitor\u201d jammed against the side panel"}
+]} />
 
 Then blind judging again, with fresh judges, against the earlier builds and the big models:
 
@@ -369,9 +304,7 @@ Then blind judging again, with fresh judges, against the earlier builds and the 
 | Claude Opus 5.5, brief only | 7.75 | 6.5 | 7.1 |
 | DeepSeek V4.1 Flash, brief only | 5 | 8.25 | 6.6 |
 
-The accessible builds scored lowest, and I think that's worth being honest about. The judges didn't object to the colours. They marked them down for layout: the hiring table truncating every next step, a stage stepper wrapping onto two rows, a "New monitor" button jammed against the side panel. Here's the one with the wrapped stepper, on the right:
-
-![An accessible hiring tool where the stage stepper in the side panel wraps onto two rows](../../assets/glimmer-ui/v5-hiring-2.jpg)
+The accessible builds scored lowest, and I think that's worth being honest about. The judges didn't object to the colours. They marked them down for layout: the hiring table truncating every next step, a stage stepper wrapping onto two rows, a "New monitor" button jammed against the side panel.
 
 Glimmer spent its critique rounds driving the accessibility numbers to zero. The script can't see a wrapped stepper or truncated text in a wide column, so nothing pushed it to fix those. Every time I've added a check, Glimmer has fixed exactly what the check measures and not much else. That's the pattern of this whole experiment.
 
