@@ -46,7 +46,31 @@ To know what "good" looks like, I gave the same briefs to four bigger models, wi
 | Gemini Neon | 7.6 | 8.6 |
 | Glimmer, brief only | 4.1 | 10 |
 
-That's the gap: about four points.
+That's the gap: about four points. Here's what that looks like.
+
+DeepSeek's hiring tool was the best screen in the whole experiment, at 9. Photo avatars, a clear next step on every card, and a brand that looks like it belongs to a real company. Its one weakness was being slightly busy. It also took 27 minutes and 213,000 tokens to write it.
+
+![DeepSeek V4.1 Flash, brief only: a hiring board with tinted columns, photo avatars and next steps on each card. Scored 9](../../assets/glimmer-ui/hiring-23-deepseek-plain-1.jpg)
+
+DeepSeek's uptime monitor scored 8, with a big incident banner across the top:
+
+![DeepSeek V4.1 Flash, brief only: an uptime monitor with a large incident hero. Scored 8](../../assets/glimmer-ui/uptime-23-deepseek-plain-1.jpg)
+
+Opus did nearly as well in a fifth of the time. Its uptime monitor lines up every service on one timeline, so you can see where a failure started and how it spread. The judges called that "original" and gave it 8.5:
+
+![Claude Opus 5.5, brief only: an uptime monitor with a shared service timeline. Scored 8.5](../../assets/glimmer-ui/uptime-21-claude-opus-plain-1.jpg)
+
+![Claude Opus 5.5, brief only: a hiring board with highlighted next actions. Scored 8.25](../../assets/glimmer-ui/hiring-21-claude-opus-plain-1.jpg)
+
+Sonnet was the fastest by a long way, at under three minutes a screen, and its uptime monitor matched Opus at 8.5:
+
+![Claude Sonnet 5.5, brief only: a dense, disciplined incident triage screen. Scored 8.5](../../assets/glimmer-ui/uptime-20-claude-sonnet-plain-1.jpg)
+
+Gemini Neon was solid but let text get cut off on nearly every card:
+
+![Gemini Neon, brief only: a hiring board with colour-coded status strips and truncated text. Scored 7.5](../../assets/glimmer-ui/hiring-22-gemini-neon-plain-1.jpg)
+
+None of these had any help. That's the bar.
 
 ## Round one: 13 ways to instruct it
 
@@ -54,7 +78,41 @@ The first round tried 13 setups on the inbox and the billing dashboard. A plain 
 
 saas-ui won that round, 7.5 against 4.25 for the plain brief. The difference with the other skills is that it's full of rules you can check: four text sizes for the whole app, weights 400, 500 and 600 only, control heights of 28 or 32px, one filled button per view, numbers right-aligned with tabular figures. And a ban list you can search the code for: `linear-gradient`, `backdrop-filter`, emoji icons, a coloured stripe down the side of a card, a row of four identical stat cards when a table would do.
 
-Adjectives did almost nothing. "Premium" scored 4.9. Planning first made it worse, at 3.6.
+Here's the brief on its own for both apps. The inbox is deep and believable but crowded, with a button running into the customer card. The billing chart's bars cover their own axis labels, next to a big empty area.
+
+![Relay, brief only: a crowded support inbox. Scored 5.25](../../assets/glimmer-ui/inbox-00-baseline.jpg)
+
+![Tally, brief only: bars covering axis labels beside an empty area. Scored 3.25](../../assets/glimmer-ui/billing-00-baseline.jpg)
+
+Adjectives did almost nothing. "Make it premium" averaged 4.9. It made the billing dashboard look a bit nicer, but the chart's fill didn't follow its own line:
+
+![Tally with "make it premium": nicer, but the chart fill does not follow the line. Scored 5.75](../../assets/glimmer-ui/billing-01-adjectives.jpg)
+
+Planning first made it worse, at 3.6. Glimmer wrote a thoughtful design plan, then a fresh session built something where the numbers spilled through card borders:
+
+![Tally with plan first: figures spilling through card borders and colliding columns. Scored 3](../../assets/glimmer-ui/billing-06-plan-first.jpg)
+
+A component kit, a set of ready-made CSS classes to use, was the worst single screen of the round. A button sat on top of the alert text and the avatars overlapped:
+
+![Tally with a component kit: a button covering the alert, overlapping avatars. Scored 2.5](../../assets/glimmer-ui/billing-08-kit.jpg)
+
+Reference screenshots on their own did well on the inbox, with a calm four-pane layout:
+
+![Relay with reference screenshots only: a calm four-pane inbox. Scored 7.25](../../assets/glimmer-ui/inbox-09-references.jpg)
+
+And Anthropic's frontend-design skill gave it real character, with distinctive type and a green palette, but headers and buttons wrapped untidily:
+
+![Relay with the frontend-design skill: distinctive type, untidy wrapping. Scored 6](../../assets/glimmer-ui/inbox-02-frontend-design.jpg)
+
+saas-ui's best was the billing dashboard, at 8.5. Figures, the failed payment queue and the payment detail all fit on one calm screen:
+
+![Tally with the saas-ui skill: a calm, cohesive billing screen. Scored 8.5](../../assets/glimmer-ui/billing-05-saas-skill.jpg)
+
+But this round was where I first saw how inconsistent Glimmer is. The same skill plus references scored 8.5 on billing and 2.25 on the inbox, where tags sat on top of the customer's name in nearly every row:
+
+![Relay with saas-ui and references: tags overlapping customer names. Scored 2.25](../../assets/glimmer-ui/inbox-10-skill-refs.jpg)
+
+One build of each wasn't going to be enough.
 
 ## Round two: ten public skills
 
@@ -76,6 +134,54 @@ When I looked at that first table I didn't believe two skills was enough to say 
 | taste-skill | 4.0 |
 
 None of them fixed it. The best skill on its own was about a point better than nothing, and the worst was slightly worse. They were also inconsistent: saas-ui scored 7.75 on one uptime monitor and 3 on a hiring tool.
+
+Here's one screen from each, so you can see how different they are. The reference screenshots alone, with no skill, gave the most consistent results:
+
+![References only: an orderly uptime overview. Scored 6.75](../../assets/glimmer-ui/uptime-09-references-2.jpg)
+
+oxfords, the best skill, made a clean board, though a heavy teal banner dominated it:
+
+![oxfords: a clean hiring board with a heavy teal banner. Scored 6.75](../../assets/glimmer-ui/hiring-33-oxfords-2.jpg)
+
+saas-ui was all over the place. One uptime monitor scored 7, and a hiring board from the same skill scored 2.5, with the right quarter of the screen empty and the Offer column cut off:
+
+![saas-ui: a focused incident queue. Scored 7](../../assets/glimmer-ui/uptime-05-saas-skill-2.jpg)
+
+![saas-ui: a hiring board with the right quarter blank. Scored 2.5](../../assets/glimmer-ui/hiring-05-saas-skill-2.jpg)
+
+hallmark gave it a cohesive cream and mint look, but an oversized header pushed everything down:
+
+![hallmark: cream and mint, with an oversized header. Scored 5](../../assets/glimmer-ui/hiring-31-hallmark-1.jpg)
+
+ui-ux-pro-max made a clean table, but the rows were so tall only four candidates fitted on screen:
+
+![ui-ux-pro-max: a clean table showing only four candidates. Scored 6](../../assets/glimmer-ui/hiring-30-ui-ux-pro-max-1.jpg)
+
+impeccable had the most original idea of the round, drawing the services as a transit map. The labels collided with the lines, though, and the bottom was cut off:
+
+![impeccable: services drawn as a transit map, labels colliding. Scored 4.5](../../assets/glimmer-ui/uptime-03-impeccable-2.jpg)
+
+frontend-design kept its strong identity, green and amber this time, with busy colour coding:
+
+![frontend-design: a green and amber hiring board. Scored 6](../../assets/glimmer-ui/hiring-02-frontend-design-2.jpg)
+
+The Linear-style DESIGN.md made a restrained dark theme, then printed raw `true` values on the cards and cut off the last column:
+
+![DESIGN.md Linear style: dark cards with raw true values. Scored 4](../../assets/glimmer-ui/hiring-35-design-md-linear-1.jpg)
+
+interface-design went for editorial serif type, with every avatar's initials misplaced:
+
+![interface-design: editorial type, misplaced avatar initials. Scored 4.5](../../assets/glimmer-ui/hiring-32-interface-design-2.jpg)
+
+flawless-ui-ux made the worst screen of the round, with giant pipeline bars spilling over the banner:
+
+![flawless-ui-ux: giant pipeline bars spilling over the banner. Scored 2](../../assets/glimmer-ui/hiring-34-flawless-1.jpg)
+
+And taste-skill tried an ambitious three-pane layout, then cut the latency chart off halfway:
+
+![taste-skill: a three-pane layout with the chart cut off. Scored 3.5](../../assets/glimmer-ui/uptime-04-taste-2.jpg)
+
+Every skill produced at least one decent screen and at least one broken one. What none of them did was stop Glimmer breaking its own layout.
 
 Before running them, Claude read through each skill's scripts. Hallmark ships an installer that can edit Claude Code's settings and an image generator that calls a paid API, so those were taken out of the test copy. Two other skills were skipped, one because it checks online for updates, the other because it's mostly about animation.
 
@@ -101,6 +207,30 @@ The thing all the skills have in common is that the model reads them once, write
 The process mattered more than the skill. With no skill at all, references and two critique rounds took Glimmer from 4.1 to 5.4. And more rounds kept helping: the same four builds averaged 6.0 after two rounds and 7.0 after four. Three got better and one slipped slightly. It was more consistent too. The four-round setup never scored below 6.75, where saas-ui on its own went as low as 2.5.
 
 It's close to Gemini Neon now, and still behind Opus and DeepSeek. It's also slow: about 27 minutes a screen, 109 model calls, 86,000 tokens written and 4 million read. That's fine for a model running on my own hardware, where the tokens don't cost anything.
+
+Two critique rounds already fixed the broken layouts. Here are the other skills with the same process. oxfords:
+
+![oxfords with references and 2 critique rounds: a teal responding-now card. Scored 6](../../assets/glimmer-ui/uptime-40-oxfords-full-2.jpg)
+
+ui-ux-pro-max, now with a sensible row height:
+
+![ui-ux-pro-max with references and 2 critique rounds: an airy table. Scored 6.25](../../assets/glimmer-ui/hiring-42-uupm-full-1.jpg)
+
+No skill at all, just references and critique. This one scored 7, better than most skills managed:
+
+![No skill, references and 2 critique rounds: a polished, balanced board. Scored 7](../../assets/glimmer-ui/hiring-43-noskill-full-1.jpg)
+
+hallmark kept its look and lost most of the breakage:
+
+![hallmark with references and 2 critique rounds: restrained dark styling. Scored 6.25](../../assets/glimmer-ui/uptime-41-hallmark-full-2.jpg)
+
+saas-ui with two rounds made the first table-and-detail layout I'd have happily used:
+
+![saas-ui with references and 2 critique rounds: a calm table and detail panel. Scored 7.5](../../assets/glimmer-ui/hiring-11-skill-refs-critique-1.jpg)
+
+Four rounds made its uptime monitors consistent too:
+
+![saas-ui with references and 4 critique rounds: an incident-first uptime monitor. Scored 7](../../assets/glimmer-ui/uptime-44-saas-full-4crit-2.jpg)
 
 This is the build that surprised me most:
 
