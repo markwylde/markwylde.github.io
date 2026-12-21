@@ -2,7 +2,7 @@
 title: "Teaching a local 30B model to design SaaS screens"
 date: "2026-12-20"
 tags: ["AI", "UI Design", "Local Models", "OpenCode", "Claude Code"]
-excerpt: "Muse Glimmer 1.5 30B runs on my own machine and writes decent code, but its screens looked like templates. I had Claude Code run 120 builds through OpenCode to find out what actually helps: ten public design skills, reference screenshots, and rounds of self-critique. Repetition helped most. Then I pointed out the things that still bothered me, and it took four rounds of measuring before the checkboxes lined up."
+excerpt: "Muse Glimmer 1.5 30B runs on my own machine and writes decent code, but its screens looked like templates. I had Claude Code run 120 builds through OpenCode to find out what actually helps: ten public design skills, reference screenshots, and rounds of self-critique. Repetition helped most. Then I pointed out the things that still bothered me, and it took four rounds of measuring before the checkboxes lined up. Then I checked the colours: nothing passed my accessibility checks, not even Claude Opus."
 ---
 
 I run Muse Glimmer 1.5 30B locally, through my own model manager and [OpenCode](https://opencode.ai). It's good at writing code. It's not good at design. Ask it for "the main screen of a hiring tool" and you get something that works, but looks like a template: rows of identical stat cards, emoji icons, gradients, and text that wraps or gets cut off.
@@ -318,14 +318,72 @@ The judges scored the new builds about half a point lower. That's within the noi
 
 I think that says more about the judges than about the pages. They'd already given 7.25 to a page with misaligned checkboxes and no dark mode. A model looking at a screenshot catches crowding, broken layouts and template looks. It doesn't catch a checkbox 2px off. Neither did Glimmer, looking at its own screenshots, until something measured it and told it.
 
+## Then the colours
+
+I'd fixed alignment, dark mode and spacing, so I opened the new hiring page again. The grey text on the highlighted row looked too faint, and the green row behind it too dark. I asked Claude whether it actually passed accessibility standards.
+
+Technically, the text did. The faintest was 4.8:1 against the green tint, and WCAG AA asks for 4.5:1. But the controls failed outright. WCAG asks for 3:1 on anything you interact with, and the checkbox borders were 1.4:1, the search box and dropdowns 1.5:1, the empty pipeline steps 1.6:1. My script had only been looking for text under 4.5:1, so it had called the page fine.
+
+Passing by 0.3 isn't good enough for me, and neither is "the text is fine but you can't see the checkboxes". So the skill got an accessibility section, and the script got five more checks, run in both themes:
+
+- Text 13px or smaller has to reach 7:1 on whatever it sits on, including highlighted rows. That's stricter than WCAG AA, which asks for 4.5:1. Larger text needs 4.5:1.
+- Highlighted rows stay pale. No strong tint behind text. Selection is shown with a 2px accent bar on the left or the ticked checkbox.
+- Every control's edge reaches 3:1, including unticked checkboxes, progress fills and empty step markers.
+- Every keyboard stop shows a visible focus ring.
+- A full WCAG 2.2 AA scan with [axe-core](https://github.com/dequelabs/axe-core).
+
+Then Claude ran the same checks on everything else. Nothing passed, including the big models:
+
+| Setup | Small text under 7:1 | WCAG AA contrast failures | Controls under 3:1 |
+|---|---:|---:|---:|
+| Claude Opus 5.5 | 71, 54 | 0 | 2, 5 |
+| Claude Sonnet 5.5 | 114, 78 | 10 | 4, 2 |
+| DeepSeek V4.1 Flash | 109, 70 | 64 | 1, 169 |
+| Gemini Neon | 121, 115 | 125 | 7, 1 |
+| Glimmer, before my notes | 140, 101 | 0 | 3, 4 |
+| Glimmer, after my notes | 110, 97, 99, 55 | 0 | 30, 34, 7, 18 |
+
+Each figure is one screen, in light mode. The WCAG column is axe-core's own contrast test, totalled across both screens. Only Opus and Glimmer passed it, and only Opus came close on the controls. Light grey text is everywhere. It's what makes a screen look "clean" in a screenshot.
+
+### Four new screens, accessible from the start
+
+I didn't want Glimmer patching old pages. If the rules work, they should work from a blank page. So it built four new screens from scratch with the accessibility rules, the references and four critique rounds.
+
+All four finished with zero failures on every check, in light and dark, at 1,440 and 1,200px. They took between 30 and 59 minutes each.
+
+![An accessible hiring tool: dark grey secondary text, visible checkbox borders and a pale highlighted row with an accent bar](../../assets/glimmer-ui/v5-hiring-1.jpg)
+
+![An accessible uptime monitor with a step chart, a services table and a detail panel](../../assets/glimmer-ui/v5-uptime-1.jpg)
+
+![An accessible uptime monitor in dark mode](../../assets/glimmer-ui/v5-uptime-2-dark.jpg)
+
+The text is noticeably darker, the checkboxes and inputs have edges you can actually see, and the selected row is pale with a bar down its left side instead of a coloured fill.
+
+Then blind judging again, with fresh judges, against the earlier builds and the big models:
+
+| Setup | Uptime | Hiring | Average |
+|---|---|---|---:|
+| Glimmer, with accessibility rules | 6.5, 5.6 | 5, 4.9 | 5.5 |
+| Glimmer, with my layout notes | 6.4, 6 | 6.75, 6.25 | 6.3 |
+| Glimmer, before my notes | 7.4, 7 | 6.75, 6.75 | 7.0 |
+| Claude Opus 5.5, brief only | 7.75 | 6.5 | 7.1 |
+| DeepSeek V4.1 Flash, brief only | 5 | 8.25 | 6.6 |
+
+The accessible builds scored lowest, and I think that's worth being honest about. The judges didn't object to the colours. They marked them down for layout: the hiring table truncating every next step, a stage stepper wrapping onto two rows, a "New monitor" button jammed against the side panel. Here's the one with the wrapped stepper, on the right:
+
+![An accessible hiring tool where the stage stepper in the side panel wraps onto two rows](../../assets/glimmer-ui/v5-hiring-2.jpg)
+
+Glimmer spent its critique rounds driving the accessibility numbers to zero. The script can't see a wrapped stepper or truncated text in a wide column, so nothing pushed it to fix those. Every time I've added a check, Glimmer has fixed exactly what the check measures and not much else. That's the pattern of this whole experiment.
+
 ## What I took from it
 
 - **Skills on their own barely help a small model.** I tried ten. The best was about a point better than nothing.
 - **Make it look at its own work, repeatedly.** References plus critique rounds made the biggest difference, and four rounds beat two. Each round runs in a fresh session, so it comes to the page without remembering why it made each choice.
 - **Measure what you care about.** Glimmer's critiques only fixed alignment once a script told it which two things were how many pixels apart. "Make it aligned" in a skill wasn't enough, and neither was a screenshot.
 - **Check at the width people actually use.** Everything was designed at 1,440px, and the first thing I did was open it at 1,200.
-- **Don't trust a checker you haven't checked.** Mine said "aligned" twice when I could see it wasn't.
+- **Don't trust a checker you haven't checked.** Mine said "aligned" twice when I could see it wasn't, and called a page with invisible checkboxes "no low contrast".
+- **Accessibility isn't free, even for the big models.** None of them passed my checks. Glimmer did, once it was measured, but the effort came out of layout polish.
 
-The whole setup is a skill file, two prompts, and two small scripts: the screenshot script and the alignment checker. Glimmer did every bit of the design and code. The prompt for the hiring page was one line.
+The whole setup is a skill file, two prompts, and three small scripts: the screenshot script, the alignment checker and the accessibility checks. Glimmer did every bit of the design and code. The prompt for the hiring page was one line.
 
-It takes 30 to 45 minutes a screen. For a model running on my own machine, I'm fine with that.
+It takes 30 to 60 minutes a screen. For a model running on my own machine, I'm fine with that.
